@@ -18,11 +18,21 @@ function App() {
     return localStorage.getItem("darkMode") === "true";
   });
 
+  // Girl brain mood state
+  const [userMood, setUserMood] = useState(() => {
+    return localStorage.getItem("userMood") || "☕ Caffeinated";
+  });
+
   const toggleDarkMode = () => {
     setDarkMode((prev) => {
       localStorage.setItem("darkMode", !prev);
       return !prev;
     });
+  };
+
+  const handleMoodChange = (newMood) => {
+    localStorage.setItem("userMood", newMood);
+    setUserMood(newMood);
   };
 
   const handleLogout = () => {
@@ -38,6 +48,7 @@ function App() {
       <Router>
         <Navbar
           user={user}
+          userMood={userMood}
           onLogout={handleLogout}
           darkMode={darkMode}
           toggleDarkMode={toggleDarkMode}
@@ -49,7 +60,7 @@ function App() {
               path="/"
               element={
                 <PrivateRoute>
-                  <Dashboard />
+                  <Dashboard userMood={userMood} onMoodChange={handleMoodChange} />
                 </PrivateRoute>
               }
             />

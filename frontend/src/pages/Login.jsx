@@ -58,9 +58,9 @@ function Login({ onLoginSuccess }) {
     <div className="auth-container">
       <div className="auth-card">
         <div className="auth-header">
-          <span className="auth-logo">📋</span>
-          <h2>Welcome Back</h2>
-          <p>Sign in to your account to manage tasks</p>
+          <span className="auth-logo">🎓</span>
+          <h2>Welcome Back, Scholar!</h2>
+          <p>Sign in to manage your semester goals and tasks.</p>
         </div>
 
         {errors.api && <div className="error-msg">{errors.api}</div>}
@@ -95,7 +95,7 @@ function Login({ onLoginSuccess }) {
           </div>
 
           <button type="submit" className="btn btn-primary auth-btn" disabled={submitting}>
-            {submitting ? "Signing In..." : "Sign In"}
+            {submitting ? "Entering Study Space..." : "Enter Study Space 🎓"}
           </button>
         </form>
 

@@ -5,10 +5,20 @@ const User = require("../models/User");
 const Task = require("../models/Task");
 
 const testMongoUri = "mongodb://localhost:27017/taskmanager_test";
+let mongoServer;
 
 beforeAll(async () => {
-  // Connect to the test database
-  await mongoose.connect(testMongoUri);
+  // Connect to the test database with a short timeout
+  try {
+    await mongoose.connect(testMongoUri, { serverSelectionTimeoutMS: 2000 });
+  } catch (err) {
+    console.log("Local MongoDB connection failed for auth tests. Falling back to in-memory MongoDB...");
+    const { MongoMemoryServer } = require("mongodb-memory-server");
+    mongoServer = await MongoMemoryServer.create({
+      binary: { version: "4.4.26" }
+    });
+    await mongoose.connect(mongoServer.getUri());
+  }
 });
 
 afterAll(async () => {
@@ -16,6 +26,9 @@ afterAll(async () => {
   await User.deleteMany({});
   await Task.deleteMany({});
   await mongoose.connection.close();
+  if (mongoServer) {
+    await mongoServer.stop();
+  }
 });
 
 beforeEach(async () => {

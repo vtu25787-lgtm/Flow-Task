@@ -74,8 +74,8 @@ function AddTask() {
   return (
     <div className="page-container">
       <div className="page-header">
-        <h1>Add New Task</h1>
-        <p className="subtitle">Set priorities and deadlines to keep your project on track</p>
+        <h1>📝 Add Semester Task</h1>
+        <p className="subtitle">Organize your deadlines and study targets!</p>
       </div>
 
       <div className="form-wrapper">
@@ -94,7 +94,7 @@ function AddTask() {
               name="title"
               value={formData.title}
               onChange={handleChange}
-              placeholder="e.g. Build Login Page"
+              placeholder="e.g. CS101 Lab Assignment or Chemistry Lab Report"
               className={errors.title ? "input-error" : ""}
             />
             {errors.title && (
@@ -112,7 +112,7 @@ function AddTask() {
               name="description"
               value={formData.description}
               onChange={handleChange}
-              placeholder="Describe the task in detail (min. 20 characters)"
+              placeholder="Provide details about the assignment, grading criteria, or study resources (minimum 20 characters...)"
               rows={4}
               className={errors.description ? "input-error" : ""}
             />
@@ -183,7 +183,7 @@ function AddTask() {
               className="btn btn-primary"
               disabled={submitting}
             >
-              {submitting ? "Creating..." : "Create Task"}
+              {submitting ? "Adding Task..." : "Add to Schedule 📚"}
             </button>
           </div>
         </form>

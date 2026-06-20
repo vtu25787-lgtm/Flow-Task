@@ -14,27 +14,27 @@ const seedMockTasks = async (userId) => {
   const mockTasks = [
     {
       user: userId,
-      title: "🚀 Explore TaskFlow Portal",
-      description: "Welcome to TaskFlow! Try editing this task, changing its priority, or marking it as completed.",
+      title: "📝 Complete CS101 Lab Assignment",
+      description: "Implement the binary search tree algorithms and write JUnit test cases.",
       status: "In Progress",
       priority: "High",
       dueDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000) // 2 days from now
     },
     {
       user: userId,
-      title: "🎨 Review Premium UI styling",
-      description: "Check out the beautiful glassmorphism theme, dynamic analytics charts, and fluid layout on mobile.",
-      status: "Pending",
-      priority: "Medium",
-      dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000) // 5 days from now
+      title: "🧪 Submit Chemistry Titration Report",
+      description: "Analyze the lab experiment readings and compile the final PDF with graphs.",
+      status: "Completed",
+      priority: "High",
+      dueDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000) // yesterday
     },
     {
       user: userId,
-      title: "📝 Inspect API Docs & Tests",
-      description: "Verify the interactive Swagger-like endpoint explorer and run the automated tests configured in the project.",
-      status: "Completed",
-      priority: "Low",
-      dueDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000) // yesterday
+      title: "🎓 Group Presentation: Marketing Strategy",
+      description: "Coordinate slides with team members on Google Slides for the upcoming semester case study.",
+      status: "Pending",
+      priority: "Medium",
+      dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000) // 5 days from now
     }
   ];
   await Task.insertMany(mockTasks);

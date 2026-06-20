@@ -8,10 +8,22 @@ function TaskCard({ task, onComplete, onDelete }) {
     return "badge-pending";
   };
 
+  const getStatusEmoji = (status) => {
+    if (status === "Completed") return "🎓 ";
+    if (status === "In Progress") return "💻 ";
+    return "📚 ";
+  };
+
   const getPriorityColor = (prio) => {
     if (prio === "High") return "badge-danger";
     if (prio === "Medium") return "badge-primary";
     return "badge-secondary";
+  };
+
+  const getPriorityEmoji = (prio) => {
+    if (prio === "High") return "🚨 ";
+    if (prio === "Medium") return "📝 ";
+    return "☕ ";
   };
 
   // Format date nicely
@@ -31,10 +43,10 @@ function TaskCard({ task, onComplete, onDelete }) {
         <h3 className="task-title">{task.title}</h3>
         <div className="badge-row">
           <span className={`badge ${getStatusColor(task.status)}`}>
-            {task.status}
+            {getStatusEmoji(task.status)}{task.status}
           </span>
           <span className={`badge prio-badge ${getPriorityColor(task.priority)}`}>
-            {task.priority || "Medium"}
+            {getPriorityEmoji(task.priority)}{task.priority || "Medium"}
           </span>
         </div>
       </div>
@@ -59,11 +71,11 @@ function TaskCard({ task, onComplete, onDelete }) {
             </button>
           )}
           <button
-            className="btn btn-danger"
-            onClick={() => onDelete(task._id)}
-          >
-            🗑️ Delete
-          </button>
+              className="btn btn-danger"
+              onClick={() => onDelete(task._id)}
+            >
+              🗑️ Delete
+            </button>
         </div>
       </div>
     </div>

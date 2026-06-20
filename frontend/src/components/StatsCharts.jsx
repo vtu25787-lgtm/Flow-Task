@@ -33,6 +33,12 @@ function StatsCharts({ tasks, stats }) {
         <h3>Task Progress</h3>
         <div className="progress-ring-wrapper">
           <svg height={radius * 2} width={radius * 2} className="progress-ring">
+            <defs>
+              <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#ec4899" />
+                <stop offset="100%" stopColor="#c084fc" />
+              </linearGradient>
+            </defs>
             <circle
               className="progress-ring-bg"
               stroke="var(--border)"
@@ -44,7 +50,7 @@ function StatsCharts({ tasks, stats }) {
             />
             <circle
               className="progress-ring-circle"
-              stroke="var(--primary)"
+              stroke="url(#pinkGrad)"
               fill="transparent"
               strokeWidth={stroke}
               strokeDasharray={circumference + " " + circumference}
@@ -71,9 +77,9 @@ function StatsCharts({ tasks, stats }) {
             const count = priorityCount[prio];
             const widthPct = (count / maxPriority) * 100;
             const barColors = {
-              High: "var(--danger)",
-              Medium: "var(--primary)",
-              Low: "var(--text-muted)",
+              High: "#fb7185",   // Cute coral red
+              Medium: "#f472b6", // Pastel pink
+              Low: "#c084fc",    // Soft lavender
             };
             return (
               <div key={prio} className="priority-bar-group">

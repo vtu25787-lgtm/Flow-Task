@@ -4,7 +4,25 @@ import TaskKanban from "../components/TaskKanban";
 import StatsCharts from "../components/StatsCharts";
 import { getTasks, updateTask, deleteTask } from "../services/taskService";
 
-function Dashboard() {
+const quotesList = [
+  { text: "I have 15 tabs open: 12 are StackOverflow, 2 are YouTube lo-fi, and 1 is a late submission portal.", author: "CS Major" },
+  { text: "My code works but I don't know why, so I'm not touching it until graduation.", author: "Engineering Student" },
+  { text: "Is it really a late submission if it's within the grace period?", author: "Cramming Expert" },
+  { text: "The library is my home, the coffee machine is my savior.", author: "Exam Survivor" },
+  { text: "May your coffee be strong and your compile errors be zero.", author: "Computer Science 101" },
+  { text: "There are two types of students: those who start early, and those who are computer science majors.", author: "Slay Compiler" },
+  { text: "Doing it for the degree, compiling it for the future.", author: "Future Dev" }
+];
+
+const lofiTracks = [
+  { title: "Library Study Session 📚", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+  { title: "Late Night Lab Grinding 💻", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+  { title: "Midnight Coffee Chill ☕", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" }
+];
+
+const moodOptions = ["☕ Caffeinated", "📚 Cramming", "🥱 Sleep Deprived", "🔥 Focused", "😭 Exam Panic"];
+
+function Dashboard({ userMood, onMoodChange }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -19,6 +37,52 @@ function Dashboard() {
 
   // View state: 'grid' or 'kanban'
   const [viewMode, setViewMode] = useState("grid");
+
+  // Widget States
+  const [quoteIdx, setQuoteIdx] = useState(0);
+  const [trackIdx, setTrackIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.4);
+  const [audio] = useState(() => new Audio(lofiTracks[0].url));
+
+  // Audio Side Effects
+  useEffect(() => {
+    audio.volume = volume;
+  }, [volume, audio]);
+
+  useEffect(() => {
+    if (isPlaying) {
+      audio.play().catch((err) => {
+        console.warn("Browser autoplay restrictions prevented sound from starting immediately.");
+      });
+    } else {
+      audio.pause();
+    }
+  }, [isPlaying, audio]);
+
+  useEffect(() => {
+    return () => {
+      audio.pause();
+    };
+  }, [audio]);
+
+  const handleNextTrack = () => {
+    audio.pause();
+    const nextIdx = (trackIdx + 1) % lofiTracks.length;
+    setTrackIdx(nextIdx);
+    audio.src = lofiTracks[nextIdx].url;
+    if (isPlaying) {
+      audio.play().catch(() => {});
+    }
+  };
+
+  // Rotate Quotes every 7 seconds
+  useEffect(() => {
+    const quoteInterval = setInterval(() => {
+      setQuoteIdx((prev) => (prev + 1) % quotesList.length);
+    }, 7000);
+    return () => clearInterval(quoteInterval);
+  }, []);
 
   // Fetch tasks on state change
   useEffect(() => {
@@ -57,7 +121,7 @@ function Dashboard() {
     }
   };
 
-  // Complete handler (legacy helper)
+  // Complete handler
   const handleComplete = (id) => {
     handleStatusChange(id, "Completed");
   };
@@ -92,6 +156,82 @@ function Dashboard() {
         <StatsCharts tasks={tasks} stats={stats} />
       )}
 
+      {/* College Student Widgets Section */}
+      <div className="widgets-grid">
+        {/* Mood Tracker Widget */}
+        <div className="widget-card">
+          <div>
+            <h4 className="widget-title"><span>☕</span> Current Study Vibe</h4>
+            <div className="mood-tracker-body">
+              {moodOptions.map((mood) => (
+                <button
+                  key={mood}
+                  className={`mood-bubble ${userMood === mood ? "active" : ""}`}
+                  onClick={() => onMoodChange(mood)}
+                >
+                  {mood}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Relatable Quote Widget */}
+        <div className="widget-card" style={{ cursor: "pointer" }} onClick={() => setQuoteIdx((quoteIdx + 1) % quotesList.length)}>
+          <div>
+            <h4 className="widget-title"><span>🎓</span> Study Motivation</h4>
+            <div className="quote-carousel">
+              <p className="quote-text">"{quotesList[quoteIdx].text}"</p>
+              <span className="quote-author">— {quotesList[quoteIdx].author}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Lofi Beats Vinyl Music Widget */}
+        <div className="widget-card">
+          <div>
+            <h4 className="widget-title"><span>🎵</span> Study Beats</h4>
+            <div className="vinyl-player-body">
+              <div className="vinyl-disk-wrapper">
+                <div className={`vinyl-disk ${isPlaying ? "spinning" : ""}`}>
+                  <div className="vinyl-disk-center"></div>
+                </div>
+              </div>
+              <div className="vinyl-controls">
+                <span className="music-title">{lofiTracks[trackIdx].title}</span>
+                <div className="music-control-buttons">
+                  <button
+                    className="player-btn"
+                    onClick={() => setIsPlaying(!isPlaying)}
+                    title={isPlaying ? "Pause Focus Beats" : "Play Focus Beats"}
+                  >
+                    {isPlaying ? "⏸️" : "▶️"}
+                  </button>
+                  <button
+                    className="player-btn"
+                    onClick={handleNextTrack}
+                    title="Next Ambient Track"
+                  >
+                    {/* Skip arrow icon */}
+                    ⏭️
+                  </button>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value={volume}
+                  onChange={(e) => setVolume(parseFloat(e.target.value))}
+                  className="volume-slider"
+                  title="Adjust Beat Volume"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="dashboard-header-row">
         <div className="page-header">
           <h1>My Project Tasks</h1>
@@ -121,7 +261,7 @@ function Dashboard() {
           <span className="search-icon">🔍</span>
           <input
             type="text"
-            placeholder="Search tasks..."
+            placeholder="Search tasks and assignments..."
             value={search}
             onChange={handleSearchChange}
             className="search-input"

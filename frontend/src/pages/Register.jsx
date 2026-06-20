@@ -72,9 +72,9 @@ function Register({ onLoginSuccess }) {
     <div className="auth-container">
       <div className="auth-card">
         <div className="auth-header">
-          <span className="auth-logo">📋</span>
-          <h2>Create Account</h2>
-          <p>Get started with TaskFlow today</p>
+          <span className="auth-logo">📚</span>
+          <h2>Create Student Account</h2>
+          <p>Organize your classes, deadlines, and study targets.</p>
         </div>
 
         {errors.api && <div className="error-msg">{errors.api}</div>}
@@ -139,7 +139,7 @@ function Register({ onLoginSuccess }) {
           </div>
 
           <button type="submit" className="btn btn-primary auth-btn" disabled={submitting}>
-            {submitting ? "Creating Account..." : "Create Account"}
+            {submitting ? "Registering..." : "Create Account 📚"}
           </button>
         </form>
 

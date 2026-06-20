@@ -13,6 +13,18 @@ function TaskKanban({ tasks, onStatusChange, onDelete }) {
     return "badge-secondary";
   };
 
+  const getPriorityEmoji = (prio) => {
+    if (prio === "High") return "🚨 ";
+    if (prio === "Medium") return "📝 ";
+    return "☕ ";
+  };
+
+  const getColumnDisplayName = (status) => {
+    if (status === "Pending") return "📚 To-Study";
+    if (status === "In Progress") return "💻 Grinding";
+    return "🎓 Passed!";
+  };
+
   const formatDate = (dateStr) => {
     if (!dateStr) return null;
     const date = new Date(dateStr);
@@ -28,7 +40,7 @@ function TaskKanban({ tasks, onStatusChange, onDelete }) {
       {Object.keys(columns).map((status) => (
         <div key={status} className="kanban-column">
           <div className="kanban-column-header">
-            <h3>{status}</h3>
+            <h3>{getColumnDisplayName(status)}</h3>
             <span className="kanban-task-count">{columns[status].length}</span>
           </div>
 
@@ -40,7 +52,7 @@ function TaskKanban({ tasks, onStatusChange, onDelete }) {
                 <div key={task._id} className="kanban-card">
                   <div className="kanban-card-header">
                     <span className={`badge prio-badge ${getPriorityColor(task.priority)}`}>
-                      {task.priority || "Medium"}
+                      {getPriorityEmoji(task.priority)}{task.priority || "Medium"}
                     </span>
                     <button
                       className="kanban-delete-btn"
@@ -56,7 +68,7 @@ function TaskKanban({ tasks, onStatusChange, onDelete }) {
 
                   <div className="kanban-card-footer">
                     <span className="kanban-date">
-                      {task.dueDate ? `📅 ${formatDate(task.dueDate)}` : "No due date"}
+                      {task.dueDate ? `⏳ ${formatDate(task.dueDate)}` : "No due date"}
                     </span>
 
                     <div className="kanban-card-actions">

@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { logout } from "../services/authService";
 
-function Navbar({ user, onLogout, darkMode, toggleDarkMode }) {
+function Navbar({ user, userMood, onLogout, darkMode, toggleDarkMode }) {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -15,7 +15,7 @@ function Navbar({ user, onLogout, darkMode, toggleDarkMode }) {
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <span className="brand-icon">📋</span>
+        <span className="brand-icon">🎓</span>
         <span className="brand-name">TaskFlow</span>
       </div>
 
@@ -26,13 +26,13 @@ function Navbar({ user, onLogout, darkMode, toggleDarkMode }) {
               to="/"
               className={`nav-link ${location.pathname === "/" ? "active" : ""}`}
             >
-              Dashboard
+              {location.pathname === "/" ? "⚡ " : ""}Dashboard
             </Link>
             <Link
               to="/add-task"
               className={`nav-link ${location.pathname === "/add-task" ? "active" : ""}`}
             >
-              + Add Task
+              {location.pathname === "/add-task" ? "⚡ " : ""}+ Add Task
             </Link>
           </>
         ) : null}
@@ -40,7 +40,7 @@ function Navbar({ user, onLogout, darkMode, toggleDarkMode }) {
           to="/api-docs"
           className={`nav-link ${location.pathname === "/api-docs" ? "active" : ""}`}
         >
-          📂 API Docs
+          {location.pathname === "/api-docs" ? "⚡ " : ""}📂 API Docs
         </Link>
       </div>
 
@@ -49,6 +49,7 @@ function Navbar({ user, onLogout, darkMode, toggleDarkMode }) {
           <div className="user-profile-menu">
             <span className="user-avatar">👤</span>
             <span className="user-name">{user.name}</span>
+            {userMood && <span className="user-mood">{userMood}</span>}
             <button className="logout-btn" onClick={handleLogoutClick}>
               Logout
             </button>
